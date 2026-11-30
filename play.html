@@ -1761,16 +1761,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SSF;
     e.fates.forEach(function(f){
       html += '<div class="fate"><b>' + esc(f.name) + '</b>：' + esc(f.text) + '</div>';
     });
-    html += '<div id="tipbox"><div class="tiplab">本游戏免费游玩。如果你真心喜欢这个故事，或者想支持作者，欢迎赞赏。</div><img id="tipimg" alt="赞赏"></div>';
+    html += '<div id="tipbox"><div class="tiplab">本游戏免费游玩。如果你真心喜欢这个故事，或者想支持作者，欢迎私信作者：推特 @SnowfairySerina · TG @yingyueyaokuang · QQ 2679404215</div></div>';
     html += '<div class="small" style="text-align:center;margin-top:20px;line-height:2;">背景音乐：《乡音无改》庆典微电影原声（威力导演会员音乐库）<br>星空合众国国歌《再起群星》 · 旋律源自 Audiomachine《Sol Invictus》<br>鸣谢全体星空合众国居民，以及离开却永不被忘记的——建设家<br>也谢谢每一位不是星空居民、却愿意走进这个故事里来的你——这个国家的大门，一直为愿意停留的人留着灯。<br>原作小说《星空礼品店》连载于 <a href="https://www.pixiv.net/users/119793912" target="_blank" rel="noopener" style="color:#d8b25c;text-decoration:underline;">Pixiv · 作者主页</a></div>';
     html += '<button class="btn primary" id="btnAgain" style="margin-top:20px;">再来一局</button>' +
             '<button class="btn ghost" id="btnHome">回到标题</button>' + (isBaisha ? '</div></div>' : '') + '</div>';
     screen.innerHTML = html;
-    var img = document.getElementById('tipimg');
     var box = document.getElementById('tipbox');
-    img.src = (window.SSF_IMG && window.SSF_IMG['tip-art']) || 'img/tip-art.jpg';
-    img.onload = function(){ box.style.display = 'block'; };
-    img.onerror = function(){ box.style.display = 'none'; box.remove(); };
+    if(box){ box.style.display = 'block'; }
     document.getElementById('btnAgain').onclick = function(){ clearSave(); state = null; lastOutcome = null; renderStyle(); };
     document.getElementById('btnHome').onclick = function(){ renderTitle(); };
   }
